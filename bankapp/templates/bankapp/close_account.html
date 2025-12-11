@@ -1,0 +1,32 @@
+{% extends "bankapp/base.html" %}
+{% block title %}Close Account{% endblock %}
+
+{% block content %}
+<h2>Close Account</h2>
+
+<!-- Display success or error messages -->
+{% if messages %}
+    {% for message in messages %}
+        <p style="color:green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST" style="text-align:left; display:inline-block; margin-top:20px;">
+    {% csrf_token %}
+    
+    <!-- Render Django CloseAccountForm field -->
+    {{ form.as_p }}
+    
+    <button type="submit">Close Account</button>
+    <button type="reset">Clear</button>
+</form>
+
+<!-- Display account details if successfully closed -->
+{% if account %}
+    <div style="margin-top:20px; text-align:center;">
+        <p><strong>Account Number:</strong> {{ account.acc_no }}</p>
+        <p><strong>Name:</strong> {{ account.name }}</p>
+        <p style="color:red;"><strong>Status:</strong> Account Closed Successfully</strong></p>
+    </div>
+{% endif %}
+{% endblock %}

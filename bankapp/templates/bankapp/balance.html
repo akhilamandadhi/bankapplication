@@ -1,0 +1,18 @@
+{% extends "bankapp/base.html" %}
+
+{% block title %}Balance{% endblock %}  <!-- keep only ONE block title -->
+
+{% block content %}
+<h2>Balance Enquiry</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Check Balance</button>
+</form>
+
+{% if account %}
+    <p><strong>Account Number:</strong> {{ account.acc_no }}</p>
+    <p><strong>Name:</strong> {{ account.name }}</p>
+    <p><strong>Balance:</strong> ${{ account.balance }}</p>
+{% endif %}
+{% endblock %}
